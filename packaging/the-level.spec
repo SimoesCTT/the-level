@@ -4,7 +4,7 @@ Release:        1%{?dist}
 %global debug_package %{nil}
 Summary:        Zero-copy CPU/GPU shared memory and an async 2D engine for i915
 
-License:        MIT
+License:        LicenseRef-The-Level-Source-Available-1.0
 URL:            https://github.com/SimoesCTT/the-level
 Source0:        %{url}/releases/download/v%{version}/the-level-%{version}.tar.gz
 
@@ -32,6 +32,11 @@ The negative control, with the sync removed, produces stale reads
 
 
 
+
+Source-available licence: Linux distributions must obtain the author's
+prior written permission to package or redistribute this software.
+This package is published by the author; see LICENSING.md.
+
 %prep
 %autosetup
 
@@ -53,7 +58,7 @@ install -m 0644 blit/include/blit.h %{buildroot}%{_includedir}/the-level/
 %files
 %{_includedir}/the-level
 %license LICENSE
-%doc README.md
+%doc README.md LICENSING.md
 
 %changelog
 * Tue Nov 10 2026 Americo Simoes <amexsimoes@gmail.com> - 0.1.0-1

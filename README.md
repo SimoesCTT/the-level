@@ -122,4 +122,5 @@ Beyond that hardware, the work is an extension: a discrete-GPU zero-copy backend
 
 ## License
 
-MIT or Apache-2.0 for `chipmem` and `blit`.
+The Level is distributed under the The Level Source-Available Licence 1.0 (`LicenseRef-The-Level-Source-Available-1.0`). Individuals may use it freely, including on Linux; Linux distributions must obtain the author's prior written permission to package or redistribute it. See `LICENSE` and `LICENSING.md`.
+
