@@ -1,0 +1,14 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libdrm-dev ocl-icd-opencl-dev opencl-headers
+      # blit GPU check needs an OpenCL GPU (RUSTICL/iris); CI builds everything and runs the chipmem check, which skips (77) without suitable hardware.
+      - run: make
+      - run: make -C chipmem check
