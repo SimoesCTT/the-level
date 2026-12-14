@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libdrm-dev ocl-icd-opencl-dev opencl-headers
+      - run: make
+      - name: Package tarball
+        run: |
+          mkdir -p dist
+          cp -r blit/include dist/ 2>/dev/null || true
+          cp -r chipmem/include dist/ 2>/dev/null || true
+          cp -r blit/tests/test_blit dist/ 2>/dev/null || true
+          cp -r chipmem/tests/test_coherency dist/ 2>/dev/null || true
+          cp -r chipmem/tests/test_coupled dist/ 2>/dev/null || true
+          cp README.md LICENSE dist/ 2>/dev/null || true
+          tar -czf "${{ github.event.repository.name }}-${{ github.ref_name }}-linux-x86_64.tar.gz" -C dist .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: "*.tar.gz"
+          generate_release_notes: true
