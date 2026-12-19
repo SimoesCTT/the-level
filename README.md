@@ -1,5 +1,11 @@
 # The Level
 
+
+<!-- payhip-funnel -->
+> **▶ Get Linux Level ready to use:** [Buy on Payhip — instant download](https://payhip.com/b/FVipc?utm_source=github&utm_medium=readme&utm_campaign=the-level) · Support: amexsimoes@gmail.com
+> Prefer building from source? This repo has you covered — see the install/build docs below.
+<!-- /payhip-funnel -->
+
 **Zero-copy CPU/GPU shared memory for Linux, with a programmable asynchronous 2D engine built on top.**
 
 Most AI systems assume the CPU and the GPU occupy separate address spaces, and that moving data between them is the application's responsibility. This assumption is why GPU acceleration is commonly associated with discrete hardware. On platforms where the GPU shares physical memory with the CPU — including integrated Intel GPUs and a growing number of discrete devices — the assumption does not hold. The hardware can already read and write the same bytes. What was missing was a small, explicit contract for using that capability safely.
